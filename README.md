@@ -55,7 +55,32 @@ Fichier `src/main/resources/application.properties` :
 
 
 <img width="1280" height="756" alt="image" src="https://github.com/user-attachments/assets/b4d804a0-2cbd-47a8-837e-629e43ea50eb" />
-<img width="1280" height="756" alt="image" src="https://github.com/user-attachments/assets/d4bca24e-1fe8-4cb4-9883-4edba2677a8d" />
+
+<img width="1280" height="756" alt="image" src="https://github.com/user-attachments/assets/78b4f0ac-25c3-44d7-aaea-19829a86c9e7" />  COMMANDE D'UN CLIENT
+
+<img width="1280" height="756" alt="image" src="https://github.com/user-attachments/assets/23439440-7601-4cfa-adbf-6aae182d30f5" />
+
+<img width="1280" height="756" alt="image" src="https://github.com/user-attachments/assets/ae323a2a-75ad-4f07-bdac-3a1f4006b789" />  MODIFICATION D'UN MAIL
+
+<img width="1280" height="756" alt="image" src="https://github.com/user-attachments/assets/ba1941fe-0e82-4c3b-987d-caf13ba3639a" /> AJOUTER UN PRODUIT
+
+<img width="1280" height="756" alt="image" src="https://github.com/user-attachments/assets/68882ffe-e79d-4064-aa9b-ab24e91564b7" /> INFORMATION SUR UN PRODUIT
+
+<img width="1280" height="756" alt="image" src="https://github.com/user-attachments/assets/e90b22d7-c22a-4373-af63-7e0f9e2c76f7" /> COMMANDE D'UN PRODUIT
+
+<img width="1280" height="756" alt="image" src="https://github.com/user-attachments/assets/a045e10a-7768-46b0-bf90-aa3c409957f7" /> LIRE LES COMMANDES AVEC UNN ID
+
+<img width="1280" height="756" alt="image" src="https://github.com/user-attachments/assets/26cb5e63-f2b6-4c2c-96fe-c9ad37f3af11" /> MODIFICATION D'UN ORDER( COMMANDE)
+
+
+
+
+
+
+
+
+
+
 
 ### Exemples de corps JSON
 
