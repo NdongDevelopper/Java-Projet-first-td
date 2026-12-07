@@ -1,0 +1,95 @@
+# Java-projet-TD - API de gestion de commandes
+
+Projet Spring Boot 4.1.3 / Java 21 / Maven / JPA (Hibernate) / MySQL / Lombok.
+
+## Modele de donnees
+
+| Entite | Champs | Relations |
+|---|---|---|
+| Client | id, firstname, lastname, email | 1 client -> * commandes |
+| Order (table `orders`) | id, date, quantity, totalPrice | * commandes -> 1 client ; 1 commande -> * lignes |
+| OrderDetails (table `order_details`) | id, prix, quantite | * lignes -> 1 commande ; * lignes -> 1 produit |
+| Product | id, name, price | 1 produit -> * lignes |
+
+## Prerequis
+
+- JDK 21
+- MySQL demarre sur `localhost:3306` (`brew services start mysql`)
+- IntelliJ IDEA (le plugin Lombok est inclus dans les versions recentes)
+
+## Ouvrir dans IntelliJ IDEA
+
+1. **File > Open...** puis choisissez le dossier `Java-projet-TD` (celui qui contient `pom.xml`).
+2. Cliquez sur **Trust Project** et attendez la fin du chargement de Maven (barre de progression en bas a droite).
+3. **File > Project Structure > Project** : SDK **21**.
+4. Verifiez **Settings > Build, Execution, Deployment > Compiler > Annotation Processors** : *Enable annotation processing* doit etre coche (necessaire pour Lombok).
+
+## Configuration
+
+Fichier `src/main/resources/application.properties` :
+
+- base : `commandes_db` (creee automatiquement)
+- utilisateur : `root`
+- mot de passe : `Passe123` -> ## Tester avec Postman
+
+1. Postman > **Import** > choisissez `postman/Java-projet-TD.postman_collection.json`.
+2. L'application doit tourner.
+3. Executez les dossiers dans l'ordre 1 a 5. Les identifiants crees sont enregistres automatiquement dans les variables de la collection (`clientId`, `productId`, `orderId`, `detailId`), donc il n'y a rien a recopier a la main.
+4. Vous pouvez aussi utiliser le **Collection Runner** pour tout lancer d'un coup.
+
+## Endpoints
+
+| Methode | URL | Description |
+|---|---|---|
+| GET | /api/clients | Liste des clients |
+| GET | /api/clients/{id} | Un client |
+| GET | /api/clients/{id}/orders | Commandes d'un client |
+| POST | /api/clients | Creer un client |
+| PUT | /api/clients/{id} | Modifier un client |
+| DELETE | /api/clients/{id} | Supprimer un client |
+| GET/POST/PUT/DELETE | /api/products, /api/products/{id} | CRUD produits |
+| GET/POST/PUT/DELETE | /api/orders, /api/orders/{id} | CRUD commandes |
+| GET/POST/PUT/DELETE | /api/order-details, /api/order-details/{id} | CRUD lignes de commande |
+| GET | /api/order-details/by-order/{orderId} | Lignes d'une commande |
+
+### Exemples de corps JSON
+
+Client :
+```json
+{ "firstname": "Fatou", "lastname": "Sow", "email": "fatou.sow@example.com" }
+```
+Produit :
+```json
+{ "name": "Casque audio", "price": 25000 }
+```
+Commande (le client doit exister) :
+```json
+{ "date": "2026-12-06", "quantity": 2, "totalPrice": 50000, "client": { "id": 1 } }
+```
+Ligne de commande (la commande et le produit doivent exister) :
+```json
+{ "prix": 25000, "quantite": 2, "order": { "id": 1 }, "product": { "id": 1 } }
+```
+
+## Codes de reponse
+
+- 200 : succes (GET, PUT)
+- 201 : cree (POST)
+- 204 : supprime (DELETE)
+- 400 : donnees manquantes (ex. client absent dans une commande)
+- 404 : identifiant introuvable
+- 409 : suppression impossible car l'element est utilise ailleurs (ex. client qui a des commandes)
+
+## Structure
+
+```
+src/main/java/com/assane/springboot/
+├── JavaProjetTdApplication.java
+├── config/DataInitializer.java
+├── controller/   (API REST)
+├── exception/    (gestion des erreurs)
+├── model/        (entites JPA + Lombok)
+├── repository/   (acces a la base)
+└── service/      (logique metier)
+```
+
