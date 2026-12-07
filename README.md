@@ -1,6 +1,20 @@
-# Java-projet-TD - API de gestion de commandes
+# Java-projet-TD : API REST de gestion de commandes
 
-Projet Spring Boot 4.1.3 / Java 21 / Maven / JPA (Hibernate) / MySQL / Lombok.
+| | |
+|---|---|
+| **Auteur** | [Assane NDONG] |
+| **Formation / Groupe** | [Master 1 ingénierie  logicielle ] |
+| **Module** | [PROJET opérationnel ] |
+| **Enseignant** | [DAOUDA THERA] |
+| **Date de rendu** | [07/12/2026] |
+| **Mail** | assane.ndong1@unchk.edu.sn |
+  INE : 05692320211
+
+## 1. Objectif
+
+Ce projet est un devoir qui consiste à modéliser et à exposer, sous forme d'**API REST**, un système simple de **gestion de commandes** : des clients passent des commandes, chaque commande contient des lignes de détail, et chaque ligne concerne un produit.
+
+Le modèle de données suit le diagramme de classes fourni lors du TD (Client, Order, order_details, Product).
 
 ## Modele de donnees
 
