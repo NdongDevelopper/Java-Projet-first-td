@@ -52,6 +52,11 @@ Fichier `src/main/resources/application.properties` :
 | GET/POST/PUT/DELETE | /api/order-details, /api/order-details/{id} | CRUD lignes de commande |
 | GET | /api/order-details/by-order/{orderId} | Lignes d'une commande |
 
+
+
+<img width="1280" height="756" alt="image" src="https://github.com/user-attachments/assets/b4d804a0-2cbd-47a8-837e-629e43ea50eb" />
+<img width="1280" height="756" alt="image" src="https://github.com/user-attachments/assets/d4bca24e-1fe8-4cb4-9883-4edba2677a8d" />
+
 ### Exemples de corps JSON
 
 Client :
